@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cyber Shield AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- ================= HEADER ================= -->
+<header class="header">
+
+    <div class="header-left">
+        <img src="logo.jpeg" alt="Cyber Shield Logo" class="header-logo">
+
+        <div class="header-text">
+            <h2>CYBER SHIELD</h2>
+            <span>SAFETY, BASED ON AI.</span>
+        </div>
+    </div>
+
+    <div class="header-right">
+        <a href="/login" class="login-btn">Login</a>
+        <a href="/signup" class="signup-btn">Sign Up</a>
+    </div>
+
+</header>
+
+
+    <!-- Center Logo -->
+    <div class="hero">
+
+        <img src="logo.jpeg" alt="Cyber Shield Logo" class="center-logo zoomable-picture" id="home-picture">
+
+        <h1>Your AI-Powered Cybersecurity Shield</h1>
+
+        <div class="search-box">
+            <input type="text" placeholder="Enter URL or message to scan">
+            <button>Scan Now</button>
+        </div>
+
+    </div>
+
+    <!-- Features -->
+    <div class="features">
+        <div class="feature">
+            <h3>AI Threat Detection</h3>
+            <p>Detect phishing, spam, and malware links instantly.</p>
+        </div>
+
+        <div class="feature">
+            <h3>Real-Time Alerts</h3>
+            <p>Get instant alerts for suspicious activity.</p>
+        </div>
+
+        <div class="feature">
+            <h3>Threat Reports</h3>
+            <p>Detailed analytics and security insights.</p>
+        </div>
+
+        <div class="feature">
+            <h3>Password Strength Check</h3>
+            <p>Analyze password security instantly.</p>
+        </div>
+    </div>
+
+    <div class="picture-modal" id="picture-modal" aria-hidden="true">
+        <button type="button" class="picture-modal-close" id="picture-modal-close" aria-label="Close image preview">&times;</button>
+        <div class="picture-modal-frame">
+            <img src="logo.jpeg" alt="Cyber Shield Logo enlarged preview">
+        </div>
+    </div>
+
+    <script>
+        const homePicture = document.getElementById('home-picture');
+        const pictureModal = document.getElementById('picture-modal');
+        const pictureModalClose = document.getElementById('picture-modal-close');
+
+        function openPictureModal() {
+            pictureModal.classList.add('active');
+            pictureModal.setAttribute('aria-hidden', 'false');
+        }
+
+        function closePictureModal() {
+            pictureModal.classList.remove('active');
+            pictureModal.setAttribute('aria-hidden', 'true');
+        }
+
+        homePicture.addEventListener('click', openPictureModal);
+        pictureModalClose.addEventListener('click', closePictureModal);
+        pictureModal.addEventListener('click', function(e) {
+            if (e.target === pictureModal) {
+                closePictureModal();
+            }
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closePictureModal();
+            }
+        });
+    </script>
+
+</body>
+</html>
